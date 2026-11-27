@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Clock, Loader2, Plus, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, inputClassName } from "@/components/forms/form-field";
+import { ScheduleBlocksSection } from "@/components/availability/schedule-blocks-section";
 import { ApiError, apiFetch } from "@/lib/api-client";
 
 type ApiSlot = { id: string; dayOfWeek: number; startTime: string; endTime: string };
@@ -237,6 +238,7 @@ export default function DoctorAvailabilityPage() {
           </div>
         </div>
       )}
+      <ScheduleBlocksSection />
     </div>
   );
 }

@@ -140,6 +140,25 @@ export class AppointmentCalendarService {
         endDatetime: true,
       },
     });
+    const blocks =
+      this.prisma.db.scheduleBlock &&
+      typeof this.prisma.db.scheduleBlock.findMany === 'function'
+        ? await this.prisma.db.scheduleBlock.findMany({
+            where: {
+              OR: [
+                { doctorId: null },
+                { doctorId: { in: doctors.map((doctor) => doctor.id) } },
+              ],
+              startDatetime: { lt: range.to },
+              endDatetime: { gt: range.from },
+            },
+            select: {
+              doctorId: true,
+              startDatetime: true,
+              endDatetime: true,
+            },
+          })
+        : [];
     const now = Date.now();
     const slots = new Map<string, FreeSlot>();
     for (let day = range.firstDay; day < range.lastDay; day += DAY_MS) {
@@ -166,6 +185,13 @@ export class AppointmentCalendarService {
                 appointment.endDatetime > start,
             );
             if (conflict) continue;
+            const blocked = blocks.some(
+              (block) =>
+                (block.doctorId === null || block.doctorId === doctor.id) &&
+                block.startDatetime < end &&
+                block.endDatetime > start,
+            );
+            if (blocked) continue;
             const slot = {
               doctorId: doctor.id,
               doctorName: doctor.user.name,

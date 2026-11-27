@@ -53,6 +53,22 @@ export async function assertWithinAvailability(
   start: Date,
   end: Date,
 ) {
+  if (db.scheduleBlock && typeof db.scheduleBlock.findFirst === 'function') {
+    const block = await db.scheduleBlock.findFirst({
+      where: {
+        OR: [{ doctorId: null }, { doctorId }],
+        startDatetime: { lt: end },
+        endDatetime: { gt: start },
+      },
+      select: { reason: true, doctorId: true },
+    });
+    if (block) {
+      throw new BadRequestException(
+        `Horário bloqueado (${block.doctorId ? 'bloqueio do profissional' : 'feriado/bloqueio da clínica'}): ${block.reason}. Escolha outro horário ou marque como encaixe justificado.`,
+      );
+    }
+  }
+
   const slots = await db.doctorAvailability.findMany({
     where: { doctorId, isActive: true },
     select: { dayOfWeek: true, startTime: true, endTime: true },

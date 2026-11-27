@@ -80,6 +80,8 @@ const ACTION_LABEL: Record<string, string> = {
   "session_scale.read": "Escalas da sessão consultadas",
   "review.create": "Avaliação de consulta enviada",
   "user.logout": "Sessão encerrada",
+  "schedule_block.create": "Bloqueio de agenda criado",
+  "schedule_block.delete": "Bloqueio de agenda removido",
 };
 const loadUsers = async (signal: AbortSignal) => {
   const users = await apiFetch<UserRow[]>("/users", { signal });

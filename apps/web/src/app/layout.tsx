@@ -17,8 +17,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leperapia Clinic",
-  description: "Sistema de gestão clínica",
+  title: {
+    default: "Leperapia Clinic — Psicologia Presencial",
+    template: "%s | Leperapia Clinic",
+  },
+  description:
+    "Atendimento psicológico presencial em Caraguatatuba (SP) e portal de acompanhamento clínico da Leperapia Clinic.",
+  metadataBase: new URL("https://lepera-clinic.vercel.app"),
+  openGraph: {
+    title: "Leperapia Clinic — Psicologia Presencial",
+    description:
+      "Atendimento psicológico presencial com equipe qualificada e portal seguro para pacientes e responsáveis.",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
