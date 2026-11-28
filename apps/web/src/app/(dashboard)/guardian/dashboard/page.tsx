@@ -16,7 +16,7 @@ import {
   isValidCpf,
   privateCpf,
 } from "@lepera/contracts";
-import { onlyDigits } from "@/lib/br-format";
+import { maskCpf, onlyDigits } from "@/lib/br-format";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { formatDatePtBr } from "@/lib/date-format";
 import { Button } from "@/components/ui/button";
@@ -354,10 +354,13 @@ export default function GuardianDashboardPage() {
                   id="dep-cpf"
                   required
                   inputMode="numeric"
-                  placeholder="Somente números"
+                  placeholder="000.000.000-00"
+                  maxLength={14}
                   className={inputClassName}
                   value={form.cpf}
-                  onChange={(e) => setForm({ ...form, cpf: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, cpf: maskCpf(e.target.value) })
+                  }
                 />
               </FormField>
               <FormField id="dep-birth" label="Data de nascimento">
@@ -374,21 +377,21 @@ export default function GuardianDashboardPage() {
               </FormField>
             </div>
             <FormField id="dep-relationship" label="Parentesco / vínculo">
-              <input
+              <select
                 id="dep-relationship"
                 required
-                list="dep-relationship-options"
                 className={inputClassName}
                 value={form.relationship}
                 onChange={(e) =>
                   setForm({ ...form, relationship: e.target.value })
                 }
-              />
-              <datalist id="dep-relationship-options">
+              >
                 {guardianRelationshipSuggestions.map((opt) => (
-                  <option key={opt} value={opt} />
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
                 ))}
-              </datalist>
+              </select>
             </FormField>
             <div className="grid gap-4 sm:grid-cols-2">
               <FormField id="dep-insurance" label="Convênio (opcional)">

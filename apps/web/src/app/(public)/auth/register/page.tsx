@@ -8,7 +8,7 @@ import {
   guardianRelationshipSuggestions,
   isValidCpf,
 } from "@lepera/contracts";
-import { onlyDigits } from "@/lib/br-format";
+import { maskCpf, maskPhone, onlyDigits } from "@/lib/br-format";
 import { Button } from "@/components/ui/button";
 import { FormField, inputClassName } from "@/components/forms/form-field";
 import {
@@ -407,10 +407,13 @@ export default function RegisterPage() {
                 <input
                   id="guardian-cpf"
                   inputMode="numeric"
-                  placeholder="Somente números"
+                  placeholder="000.000.000-00"
+                  maxLength={14}
                   className={inputClassName}
                   value={guardian.cpf}
-                  onChange={(e) => updateGuardian({ cpf: e.target.value })}
+                  onChange={(e) =>
+                    updateGuardian({ cpf: maskCpf(e.target.value) })
+                  }
                 />
               </FormField>
               <FormField
@@ -439,9 +442,12 @@ export default function RegisterPage() {
                   id="guardian-phone"
                   inputMode="tel"
                   placeholder="(12) 99999-8888"
+                  maxLength={15}
                   className={inputClassName}
                   value={guardian.phone}
-                  onChange={(e) => updateGuardian({ phone: e.target.value })}
+                  onChange={(e) =>
+                    updateGuardian({ phone: maskPhone(e.target.value) })
+                  }
                 />
               </FormField>
               <FormField
@@ -536,11 +542,12 @@ export default function RegisterPage() {
                 <input
                   id="guardian-dependentCpf"
                   inputMode="numeric"
-                  placeholder="Somente números"
+                  placeholder="000.000.000-00"
+                  maxLength={14}
                   className={inputClassName}
                   value={guardian.dependentCpf}
                   onChange={(e) =>
-                    updateGuardian({ dependentCpf: e.target.value })
+                    updateGuardian({ dependentCpf: maskCpf(e.target.value) })
                   }
                 />
               </FormField>
@@ -566,20 +573,20 @@ export default function RegisterPage() {
                 label="Parentesco / vínculo"
                 error={guardianErrors.relationship}
               >
-                <input
+                <select
                   id="guardian-relationship"
-                  list="guardian-relationship-options"
                   className={inputClassName}
                   value={guardian.relationship}
                   onChange={(e) =>
                     updateGuardian({ relationship: e.target.value })
                   }
-                />
-                <datalist id="guardian-relationship-options">
+                >
                   {guardianRelationshipSuggestions.map((opt) => (
-                    <option key={opt} value={opt} />
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
                   ))}
-                </datalist>
+                </select>
               </FormField>
               <FormField
                 id="guardian-insuranceProvider"

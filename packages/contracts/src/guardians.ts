@@ -9,7 +9,16 @@ export const guardianLinkStatusLabels: Record<GuardianLinkStatus, string> = {
 export const guardianRelationshipSuggestions = [
   "Mãe",
   "Pai",
+  "Avó",
+  "Avô",
   "Avó / Avô",
+  "Tia",
+  "Tio",
+  "Irmã",
+  "Irmão",
+  "Madrasta",
+  "Padrasto",
   "Tutor(a) legal",
+  "Curador(a)",
   "Outro responsável legal",
 ] as const;
