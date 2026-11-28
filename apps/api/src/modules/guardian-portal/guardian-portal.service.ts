@@ -146,6 +146,17 @@ export class GuardianPortalService {
           select: { id: true },
         });
 
+        if (tx.notification?.create) {
+          await tx.notification.create({
+            data: {
+              userId: guardianUser.id,
+              type: 'cadastro_boas_vindas',
+              title: 'Portal do responsável ativado',
+              message: `Sua conta de responsável foi criada e vinculada a ${childUser.name}. Solicite agendamentos presenciais e acompanhe as devolutivas liberadas pelo profissional.`,
+            },
+          });
+        }
+
         await this.audit.log(
           {
             actor: { sub: guardianUser.id, role: 'GUARDIAN' },

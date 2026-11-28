@@ -21,6 +21,7 @@ import { CancelAppointmentDto } from './dto/cancel-appointment.dto';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { ListAppointmentsQueryDto } from './dto/list-appointments-query.dto';
 import { RescheduleAppointmentDto } from './dto/reschedule-appointment.dto';
+import { UpdateAppointmentStatusDto } from './dto/update-appointment-status.dto';
 import { AppointmentsService } from './appointments.service';
 import { AppointmentCalendarService } from './appointment-calendar.service';
 import { CalendarQueryDto } from './dto/calendar-query.dto';
@@ -111,6 +112,21 @@ export class AppointmentsController {
     @Req() request: AuditRequest,
   ) {
     return this.appointmentsService.reschedule(
+      id,
+      dto,
+      request.user,
+      requestContext(request),
+    );
+  }
+
+  @Patch(':id/status')
+  @Roles('ADMIN', 'RECEPTIONIST', 'DOCTOR')
+  updateStatus(
+    @Param('id') id: string,
+    @Body() dto: UpdateAppointmentStatusDto,
+    @Req() request: AuditRequest,
+  ) {
+    return this.appointmentsService.updateOperationalStatus(
       id,
       dto,
       request.user,

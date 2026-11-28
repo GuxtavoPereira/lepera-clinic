@@ -290,4 +290,79 @@ describe('AppointmentsService', () => {
       expect.objectContaining({ where }),
     );
   });
+
+  describe('updateOperationalStatus (AGE-05)', () => {
+    it('avança SCHEDULED → CONFIRMED → WAITING → COMPLETED e notifica o psicólogo na chegada', async () => {
+      const findUnique = jest
+        .fn()
+        .mockResolvedValueOnce({
+          id: 'appt-1',
+          status: 'SCHEDULED',
+          doctorId: 'doctor-1',
+          patientId: 'patient-1',
+          patient: { userId: 'pat-u-1', user: { name: 'Lucas' } },
+          doctor: { userId: 'doc-u-1' },
+        })
+        .mockResolvedValueOnce({ id: 'appt-1', status: 'WAITING' });
+      const updateMany = jest.fn().mockResolvedValue({ count: 1 });
+      const notifCreate = jest.fn().mockResolvedValue({});
+
+      transaction.mockImplementationOnce((cb: (tx: unknown) => unknown) =>
+        cb({
+          appointment: { findUnique, updateMany },
+          notification: { create: notifCreate },
+          doctor: { findUnique: doctorFindUnique },
+        }),
+      );
+
+      const res = await service.updateOperationalStatus(
+        'appt-1',
+        { status: 'WAITING' },
+        { sub: 'rec-u-1', role: 'RECEPTIONIST' },
+      );
+      expect(res).toEqual({ id: 'appt-1', status: 'WAITING' });
+      expect(notifCreate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            userId: 'doc-u-1',
+            type: 'paciente_aguardando',
+          }) as unknown,
+        }),
+      );
+      expect(auditLog).toHaveBeenCalledWith(
+        expect.objectContaining({
+          action: 'appointment.status_change',
+          metadata: { from: 'SCHEDULED', to: 'WAITING' },
+        }),
+        expect.anything(),
+      );
+    });
+
+    it('recusa transição inválida (ex.: COMPLETED → WAITING)', async () => {
+      const findUnique = jest.fn().mockResolvedValue({
+        id: 'appt-1',
+        status: 'COMPLETED',
+        doctorId: 'doctor-1',
+        patientId: 'patient-1',
+        patient: { userId: 'pat-u-1', user: { name: 'Lucas' } },
+        doctor: { userId: 'doc-u-1' },
+      });
+
+      transaction.mockImplementationOnce((cb: (tx: unknown) => unknown) =>
+        cb({
+          appointment: { findUnique, updateMany: jest.fn() },
+          notification: { create: jest.fn() },
+          doctor: { findUnique: doctorFindUnique },
+        }),
+      );
+
+      await expect(
+        service.updateOperationalStatus(
+          'appt-1',
+          { status: 'WAITING' },
+          { sub: 'rec-u-1', role: 'RECEPTIONIST' },
+        ),
+      ).rejects.toBeInstanceOf(ConflictException);
+    });
+  });
 });

@@ -79,6 +79,18 @@ export class PatientsService {
           include: { phones: true },
         });
 
+        if (tx.notification?.create) {
+          await tx.notification.create({
+            data: {
+              userId: user.id,
+              type: 'cadastro_boas_vindas',
+              title: 'Boas-vindas à Leperapia Clinic',
+              message:
+                'Sua conta presencial foi criada com sucesso. Você já pode consultar horários disponíveis e solicitar agendamentos no portal.',
+            },
+          });
+        }
+
         return { ...user, patient };
       });
     } catch (error) {

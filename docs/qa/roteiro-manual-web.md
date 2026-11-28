@@ -67,6 +67,6 @@ Cada resultado fecha o cenário correspondente, não toda a área automaticament
 
 ## Ainda não disponíveis para aceite
 
-Todas as prioridades máximas do sistema web (**PRI-01 a PRI-14**) estão implementadas e publicadas para validação manual neste roteiro. Demais itens da [checklist](../../CHECKLIST.md) (decisões pendentes `DEC-*`, validações com contas reais `ACC-01`/`ACC-02`, lacunas clínicas `CLI-01`/`CLI-02`, `AGE-01` e adaptações futuras do APK mobile) seguem registrados separadamente.
+Todas as prioridades máximas do sistema web (**PRI-01 a PRI-14**), além das entregas visíveis **AGE-01**, **AGE-03**, **AGE-05**, **CLI-01** e **CLI-02**, estão implementadas e publicadas para validação manual neste roteiro (**T01 a T33**). Demais itens da [checklist](../../CHECKLIST.md) (decisões pendentes `DEC-*`, validações externas com contas reais `ACC-01`/`ACC-02` e adaptações futuras do APK mobile) seguem registrados separadamente.
 
 Não marcar como concluídos testes de isolamento entre usuários, concorrência, restauração de backup ou segurança apenas por estes passos. Essas evidências técnicas continuam separadas do seu aceite de uso.

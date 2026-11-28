@@ -17,6 +17,7 @@ import { CancelAppointmentDto } from './dto/cancel-appointment.dto';
 import { CreateAppointmentDto } from './dto/create-appointment.dto';
 import { ListAppointmentsQueryDto } from './dto/list-appointments-query.dto';
 import { RescheduleAppointmentDto } from './dto/reschedule-appointment.dto';
+import { UpdateAppointmentStatusDto } from './dto/update-appointment-status.dto';
 import {
   assertWithinAvailability,
   toClinicTime,
@@ -684,5 +685,99 @@ export class AppointmentsService {
       }
       throw error;
     }
+  }
+
+  /**
+   * AGE-05: Ciclo operacional da consulta (confirmação pela recepção, check-in
+   * / chegada na sala de espera e conclusão operacional).
+   */
+  async updateOperationalStatus(
+    id: string,
+    dto: UpdateAppointmentStatusDto,
+    user: AuthUser,
+    ctx: RequestContext = {},
+  ) {
+    return this.prisma.db.$transaction(async (tx) => {
+      const appointment = await tx.appointment.findUnique({
+        where: { id },
+        select: {
+          id: true,
+          status: true,
+          doctorId: true,
+          patientId: true,
+          patient: {
+            select: { userId: true, user: { select: { name: true } } },
+          },
+          doctor: { select: { userId: true } },
+        },
+      });
+      if (!appointment) {
+        throw new NotFoundException('Consulta não encontrada');
+      }
+
+      if (user.role === 'DOCTOR') {
+        const doctor = await tx.doctor.findUnique({
+          where: { userId: user.sub },
+          select: { id: true },
+        });
+        if (!doctor || doctor.id !== appointment.doctorId) {
+          throw new NotFoundException('Consulta não encontrada');
+        }
+      }
+
+      const current = appointment.status;
+      const target = dto.status;
+
+      const validTransition =
+        (target === 'CONFIRMED' && current === 'SCHEDULED') ||
+        (target === 'WAITING' &&
+          (current === 'SCHEDULED' || current === 'CONFIRMED')) ||
+        (target === 'COMPLETED' &&
+          (current === 'SCHEDULED' ||
+            current === 'CONFIRMED' ||
+            current === 'WAITING'));
+
+      if (!validTransition) {
+        throw new ConflictException(
+          `Transição de situação não permitida (${current} → ${target})`,
+        );
+      }
+
+      const updated = await tx.appointment.updateMany({
+        where: { id, status: current },
+        data: { status: target },
+      });
+      if (updated.count !== 1) {
+        throw new ConflictException(
+          'A situação da consulta acabou de mudar. Atualize a agenda.',
+        );
+      }
+
+      if (target === 'WAITING' && user.sub !== appointment.doctor.userId) {
+        await tx.notification.create({
+          data: {
+            userId: appointment.doctor.userId,
+            appointmentId: appointment.id,
+            type: 'paciente_aguardando',
+            title: 'Paciente aguardando na recepção',
+            message: `${appointment.patient.user.name} chegou na clínica e aguarda atendimento.`,
+          },
+        });
+      }
+
+      await this.audit.log(
+        {
+          actor: user,
+          action: 'appointment.status_change',
+          resource: 'appointment',
+          resourceId: appointment.id,
+          metadata: { from: current, to: target },
+          ...ctx,
+        },
+        tx,
+      );
+
+      return tx.appointment.findUnique({ where: { id } });
+    });
   }
 }
