@@ -237,24 +237,42 @@ export function FinancialEntrySheet({
               label="Categoria *"
               error={errors.category}
             >
-              <input
+              <select
                 id="category"
                 className={inputClassName}
-                list="financial-categories"
                 value={category}
-                maxLength={60}
                 onChange={(e) => setCategory(e.target.value)}
                 {...aria("category")}
                 required
-              />
-              <datalist id="financial-categories">
-                {(type === "INCOME"
-                  ? ["Consultas", "Avaliações", "Convênios", "Outros"]
-                  : ["Estrutura", "Materiais", "Serviços", "Pessoal", "Outros"]
+              >
+                {Array.from(
+                  new Set([
+                    ...(type === "INCOME"
+                      ? [
+                          "Consultas",
+                          "Avaliações",
+                          "Convênios",
+                          "Retornos",
+                          "Laudos / Documentos",
+                          "Outros",
+                        ]
+                      : [
+                          "Estrutura",
+                          "Materiais",
+                          "Testes psicológicos",
+                          "Serviços",
+                          "Pessoal",
+                          "Impostos / Taxas",
+                          "Outros",
+                        ]),
+                    ...(category.trim() ? [category.trim()] : []),
+                  ]),
                 ).map((item) => (
-                  <option key={item} value={item} />
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
                 ))}
-              </datalist>
+              </select>
             </FormField>
           </fieldset>
           {error ? (

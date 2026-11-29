@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Get,
+  Header,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -38,21 +39,25 @@ export class FinancialController {
   constructor(private readonly financial: FinancialService) {}
 
   @Get()
+  @Header('Cache-Control', 'private, no-store')
   findAll(@Query() query: FinancialQueryDto, @Req() req: FinancialRequest) {
     return this.financial.findAll(query, req.user);
   }
 
   @Get('summary')
+  @Header('Cache-Control', 'private, no-store')
   summary(@Query() query: FinancialQueryDto, @Req() req: FinancialRequest) {
     return this.financial.summary(query, req.user);
   }
 
   @Get('export')
+  @Header('Cache-Control', 'private, no-store')
   export(@Query() query: FinancialQueryDto, @Req() req: FinancialRequest) {
     return this.financial.export(query, req.user);
   }
 
   @Get('appointments')
+  @Header('Cache-Control', 'private, no-store')
   appointments(
     @Query() query: FinancialAppointmentQueryDto,
     @Req() req: FinancialRequest,

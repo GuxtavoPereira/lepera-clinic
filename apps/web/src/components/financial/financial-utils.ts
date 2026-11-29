@@ -1,4 +1,8 @@
-import type { FinancialEntry, FinancialPaymentMethod } from "@lepera/contracts";
+import {
+  redactCpfText,
+  type FinancialEntry,
+  type FinancialPaymentMethod,
+} from "@lepera/contracts";
 
 export const paymentLabels: Record<FinancialPaymentMethod, string> = {
   PIX: "Pix",
@@ -83,8 +87,8 @@ export function financialCsv(items: FinancialEntry[]) {
   const rows = items.map((item) => [
     item.id,
     item.type === "INCOME" ? "Receita" : "Despesa",
-    item.description,
-    item.category,
+    redactCpfText(item.description),
+    redactCpfText(item.category),
     item.amount.replace(".", ","),
     statusLabels[item.displayStatus],
     civilDate(item.dueDate),
@@ -94,7 +98,7 @@ export function financialCsv(items: FinancialEntry[]) {
     item.appointment?.doctorName ?? "",
     item.appointment ? appointmentDate(item.appointment.startDatetime) : "",
     item.createdBy,
-    item.cancelReason ?? "",
+    item.cancelReason ? redactCpfText(item.cancelReason) : "",
   ]);
   return (
     "\uFEFF" +

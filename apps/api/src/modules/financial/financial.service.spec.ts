@@ -767,4 +767,23 @@ describe('FinancialService', () => {
       db,
     );
   });
+
+  it('masks any raw or punctuated CPF in financial descriptions, categories and cancel reasons (PRI-03)', async () => {
+    current = baseRow({
+      description: 'Recibo CPF 529.982.247-25 e 11144477735',
+      category: 'Convênio 52998224725',
+      cancelReason: 'Erro no CPF 529.982.247-25',
+    });
+    const list = await service.findAll(query(), admin);
+    expect(list.items[0]).toMatchObject({
+      description: 'Recibo CPF ***.***.***-25 e ***.***.***-35',
+      category: 'Convênio ***.***.***-25',
+      cancelReason: 'Erro no CPF ***.***.***-25',
+    });
+
+    const exported = await service.export(query(), admin);
+    expect(exported.items[0]?.description).toBe(
+      'Recibo CPF ***.***.***-25 e ***.***.***-35',
+    );
+  });
 });

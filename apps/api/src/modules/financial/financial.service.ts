@@ -6,12 +6,13 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@lepera/db';
-import type {
-  FinancialAppointment,
-  FinancialEntry,
-  FinancialPage,
-  FinancialSummary,
-  FinancialType,
+import {
+  redactCpfText,
+  type FinancialAppointment,
+  type FinancialEntry,
+  type FinancialPage,
+  type FinancialSummary,
+  type FinancialType,
 } from '@lepera/contracts';
 import type { AuthUser } from '../../common/guards/jwt-auth.guard';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -173,6 +174,20 @@ export class FinancialService {
               {
                 patient: {
                   user: { name: { contains: query.q, mode: 'insensitive' } },
+                },
+              },
+              {
+                patient: {
+                  user: {
+                    civilName: { contains: query.q, mode: 'insensitive' },
+                  },
+                },
+              },
+              {
+                patient: {
+                  user: {
+                    socialName: { contains: query.q, mode: 'insensitive' },
+                  },
                 },
               },
               {
@@ -481,6 +496,8 @@ export class FinancialService {
         { description: contains },
         { category: contains },
         { appointment: { patient: { user: { name: contains } } } },
+        { appointment: { patient: { user: { civilName: contains } } } },
+        { appointment: { patient: { user: { socialName: contains } } } },
         { appointment: { doctor: { user: { name: contains } } } },
       ];
     }
@@ -574,12 +591,12 @@ export class FinancialService {
       displayStatus:
         row.status === 'PENDING' && dueDate < today ? 'OVERDUE' : row.status,
       amount: row.amount.toFixed(2),
-      description: row.description,
-      category: row.category,
+      description: redactCpfText(row.description),
+      category: redactCpfText(row.category),
       dueDate,
       paidAt: row.paidAt?.toISOString().slice(0, 10) ?? null,
       paymentMethod: row.paymentMethod,
-      cancelReason: row.cancelReason,
+      cancelReason: row.cancelReason ? redactCpfText(row.cancelReason) : null,
       appointmentId: row.appointmentId,
       appointment: row.appointment ? this.appointment(row.appointment) : null,
       createdBy: row.user.name,

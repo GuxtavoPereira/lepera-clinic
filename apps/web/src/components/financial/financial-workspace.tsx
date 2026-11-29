@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import {
   ArrowDownLeft,
   ArrowUpRight,
   Clock,
   Download,
+  FileBarChart2,
   Plus,
   RefreshCw,
   Wallet,
@@ -172,16 +174,27 @@ export function FinancialWorkspace({
               : "Controle as receitas, despesas e pendências da clínica."
           }
         />
-        <Button
-          type="button"
-          onClick={() => {
-            setNotice(null);
-            setEditor({ entry: null });
-          }}
-        >
-          <Plus aria-hidden="true" className="size-4" />
-          {reception ? "Nova cobrança" : "Novo lançamento"}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {isAdmin && !reception ? (
+            <Link
+              href="/reports"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-accent"
+            >
+              <FileBarChart2 aria-hidden="true" className="size-4" />
+              Relatório PDF / CSV
+            </Link>
+          ) : null}
+          <Button
+            type="button"
+            onClick={() => {
+              setNotice(null);
+              setEditor({ entry: null });
+            }}
+          >
+            <Plus aria-hidden="true" className="size-4" />
+            {reception ? "Nova cobrança" : "Novo lançamento"}
+          </Button>
+        </div>
       </div>
       {notice ? (
         <p
