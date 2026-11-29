@@ -10,7 +10,6 @@ import {
   Check,
   Heart,
   HeartHandshake,
-  Mail,
   MessageCircle,
   MessagesSquare,
   ShieldCheck,
@@ -19,6 +18,7 @@ import {
 import { ClinicGallery } from "@/components/public/clinic-space";
 import { ClinicServices } from "@/components/public/clinic-services";
 import { ClinicTeam } from "@/components/public/clinic-team";
+import { ContactEmailCard } from "@/components/public/contact-email-card";
 
 export const metadata: Metadata = {
   description:
@@ -341,22 +341,7 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <Mail aria-hidden="true" className="mb-3 size-6 text-primary" />
-            <h3 className="font-semibold text-foreground">
-              Fale com a recepção
-            </h3>
-            <a
-              href="mailto:leperapiaoficial@gmail.com"
-              className="mt-2 inline-flex min-h-11 items-center break-all text-sm font-semibold text-primary underline underline-offset-4"
-            >
-              leperapiaoficial@gmail.com
-            </a>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Para dúvidas gerais sobre o atendimento. Use o portal para
-              acompanhar agendamentos e evite enviar dados clínicos por e-mail.
-            </p>
-          </article>
+          <ContactEmailCard />
           <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
             <CalendarPlus
               aria-hidden="true"
