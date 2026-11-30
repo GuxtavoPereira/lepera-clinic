@@ -6,7 +6,7 @@
 
 Next.js 16 · NestJS 11 · PostgreSQL · Aplicativo de pacientes com Expo SDK 58
 
-[🌐 Site e portal](https://lepera-clinic.vercel.app) · [⬇️ APK Android](https://github.com/GuxtavoPereira/lepera-clinic/releases/download/android-v0.2.0-online.1/leperapia-paciente-0.2.0-online.apk) · [📋 Checklist de conclusão](CHECKLIST.md) · [📱 Código mobile](https://github.com/GuxtavoPereira/lepera-clinic-mobile) · [🗂️ Trello](https://trello.com/b/gbfJq3qw/lepera-clinic)
+[🌐 Site e portal](https://lepera-clinic.vercel.app) · [⬇️ APK Android](https://github.com/GuxtavoPereira/lepera-clinic/releases/download/android-v0.2.0-online.1/leperapia-paciente-0.2.0-online.apk) · [📋 Checklist de conclusão](CHECKLIST.md) · [📱 Código mobile (`Lepera-Organization`)](https://github.com/Lepera-Organization/lepera-clinic-mobile) · [🗂️ Trello](https://trello.com/b/gbfJq3qw/lepera-clinic)
 
 </div>
 

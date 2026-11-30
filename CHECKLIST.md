@@ -196,7 +196,7 @@ Responsáveis: **Web + QA + Produto/Clínica**.
 
 ## Aplicativo de pacientes — etapa posterior ao sistema web
 
-Responsáveis: **Mobile + QA + API para contratos**. Repositório: [lepera-clinic-mobile](https://github.com/GuxtavoPereira/lepera-clinic-mobile). Manter SDK 58; não criar módulos da equipe sem ampliar escopo.
+Responsáveis: **Mobile + QA + API para contratos**. Repositório: [Lepera-Organization/lepera-clinic-mobile](https://github.com/Lepera-Organization/lepera-clinic-mobile). Manter SDK 58; não criar módulos da equipe sem ampliar escopo.
 
 - [x] **MOB-01 · P1 · Integração — Branch atual:** [PR #1 integrado](https://github.com/GuxtavoPereira/lepera-clinic-mobile/pull/1) em 15/11, merge `3f1ad5f`, após [CI aprovada](https://github.com/GuxtavoPereira/lepera-clinic-mobile/actions/runs/43720353538) no código `607de78`. `main` local/remota sincronizadas; clone padrão entrega SDK 58.0.26, horários exatos, telas atuais e cancelamento. README atualizado.
 - [ ] **MOB-02 · P1 · Validação — Android físico:** instalar APK/cliente de desenvolvimento e registrar aparelho, Android, commit/API; abertura fria, login paciente/recusa de outros papéis, calendário e pedido aprovado pela recepção.
