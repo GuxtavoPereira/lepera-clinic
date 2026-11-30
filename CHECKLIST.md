@@ -31,8 +31,8 @@ Cada item precisa de responsável nominal e evidência na execução. As áreas 
 | --- | --- | --- |
 | Código web/API | `b20c9c3`, publicado | Correção de timeout no cadastro; novas prioridades ainda pendentes |
 | CI web/API | [Execução de 22/11](https://github.com/GuxtavoPereira/lepera-clinic/actions/runs/45031080239) | Aprovada, incluindo 463 testes API |
-| Mobile `main` | `bac7ba5`, SDK 58.0.26 | Código incluído no APK online 0.2.0 |
-| CI mobile | [Execução de 22/11](https://github.com/GuxtavoPereira/lepera-clinic-mobile/actions/runs/45031669242) | 45 testes, tipos/lint, compatibilidade/Doctor, auditoria e exports aprovados; sem aceite funcional do APK |
+| Mobile `main` | `3971c24`, v0.3.0 (SDK 58.1) | 7 recursos nativos exclusivos (`expo-camera`, `expo-location`, `expo-local-authentication`, `expo-notifications`, `expo-haptics`, `AsyncStorage`, `Drawer+Tabs`) e documento dos 4 pilares |
+| CI mobile | [Execução de 30/11](https://github.com/GuxtavoPereira/lepera-clinic-mobile/actions/runs/46443632637) | 50 testes, tipos/lint, compatibilidade/Doctor 20/20, auditoria e exports web/Android aprovados |
 | APK | [0.2.0 online](https://github.com/GuxtavoPereira/lepera-clinic/releases/tag/android-v0.2.0-online.1) | API publicada, build assinada, ARM64+x86_64. Validação funcional pelo usuário |
 | Testes integrados/UI | [Validação 1.2](docs/qa/validacao-1.2.md) | Agenda, concorrência, notificações, relatórios e telas verificadas |
 | Segurança por recurso | [Permissões e privacidade](docs/qa/permissoes-privacidade.md) | 91 chamadas HTTP com sete contas/cinco papéis; não auditoria completa |
@@ -92,7 +92,7 @@ As etapas podem avançar em paralelo quando contratos e arquivos forem independe
 - [x] **BASE-12 — Relatórios:** reativados; nove tipos, PDF/CSV e escopo por papel. Coleta de satisfação ainda incompleta.
 - [x] **BASE-13 — Google/recuperação:** prévia Google de 30 min; reset com token de uso único de 30 min e invalidação de sessões antigas. Integrações reais seguem em ACC.
 - [x] **BASE-14 — Demo:** seed de 16 usuários/18 consultas/12 prontuários cifrados e carga adicional de novembro/dezembro de 2026; banco isolado validado.
-- [x] **BASE-15 — Mobile:** SDK 58, Paper MD3, login, início, consultas, calendário, pedido exato/modalidade, cancelamento próprio, perfil editável, avisos internos, temas e SecureStore nativo. Lint/tipos/exports/Doctor 20/20 e CI registrados; aceite nativo permanece separado.
+- [x] **BASE-15 — Mobile:** SDK 58, Paper MD3, login, início, consultas, calendário, pedido exato/modalidade, cancelamento próprio, perfil editável, avisos internos, temas e SecureStore nativo, além dos **7 recursos nativos exclusivos (v0.3.0, commit `3971c24`)**: scanner óptico de QR Code (`expo-camera`), GPS/proximidade da clínica e estacionamento (`expo-location`), bloqueio biométrico por `AppState` (`expo-local-authentication`), lembretes locais agendados na bandeja (`expo-notifications`), feedback tátil (`expo-haptics`), modo offline com checklist e rascunhos locais (`AsyncStorage`) e ergonomia Mobile-First (`Drawer` por gesto + `Tabs`). Lint/tipos/exports/Doctor 20/20, 50 testes unitários e documento dos 4 pilares ([quatro-pilares-e-recursos-nativos.md](https://github.com/GuxtavoPereira/lepera-clinic-mobile/blob/main/docs/qa/quatro-pilares-e-recursos-nativos.md)) registrados.
 - [x] **BASE-16 — Android:** APK online 0.2.0 do código `bac7ba5`, assinado com chave própria, API HTTPS embarcada, checksum e metadados nos Releases. Testes funcionais pelo usuário; roteiro nativo automatizado anterior não concluído. Não equivale a homologação.
 - [x] **BASE-17 — Carga e recuperação local:** carga curta, CPU/RAM e restauração sintética registradas. Homologação longa, gravações e recuperação operacional abertas.
 - [x] **BASE-18 — Documentação:** README e checklist reconciliados com código, mobile, Vercel e Trello; checklist anterior preservada como histórico.
